@@ -46,6 +46,7 @@ export interface Achievement {
   title: string;
   event: string;
   result: string; // e.g., "1st Place"
+  description?: string;
   link?: string;
 }
 

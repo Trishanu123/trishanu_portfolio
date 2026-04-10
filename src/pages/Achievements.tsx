@@ -34,6 +34,9 @@ const Achievements: React.FC = () => {
                 <h3 className="text-xl font-bold text-white relative z-10">{achievement.title}</h3>
                 <p className="text-yellow-500 font-mono text-sm mb-1 relative z-10">{achievement.result}</p>
                 <p className="text-gray-400 text-sm mb-3 relative z-10">{achievement.event}</p>
+                {achievement.description && (
+                  <p className="text-sm text-gray-300 mb-3 leading-relaxed relative z-10">{achievement.description}</p>
+                )}
                 {achievement.link && (
                   <a href={achievement.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white relative z-10">
                     See Post <ExternalLink size={14} />

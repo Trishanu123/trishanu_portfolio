@@ -414,6 +414,15 @@ export const CERTIFICATIONS: Certification[] = [
 
 export const ACHIEVEMENTS: Achievement[] = [
   {
+    id: "lockwood-design-challenge",
+    title: "RoomScout",
+    event: "UB Lockwood Library Design Challenge",
+    result: "1st Place • $1,000 Cash Prize",
+    description:
+      "Built an AI-powered system to help UB students find the best available study spaces using occupancy signals, noise-level sensing, crowd prediction, and wayfinding, while proposing 600+ additional seats across North Campus.",
+    link: "https://www.linkedin.com/posts/trishanu-roy_excited-to-share-that-my-team-and-i-won-1st-activity-7447848790889385984-qTDe?utm_source=share&utm_medium=member_desktop&rcm=ACoAADCfICsBeKb1olSvTaH664RNvQwL4J6brHA"
+  },
+  {
     id: "auto-focus-win",
     title: "Auto Focus (Distraction-free Browser)",
     event: "National-Level Hackathon",

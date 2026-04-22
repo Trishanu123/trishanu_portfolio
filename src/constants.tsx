@@ -414,6 +414,15 @@ export const CERTIFICATIONS: Certification[] = [
 
 export const ACHIEVEMENTS: Achievement[] = [
   {
+    id: "healroute-wny48",
+    title: "HealRoute",
+    event: "WNY48 Startup In A Weekend",
+    result: "3rd Place • $1,000 Prize",
+    description:
+      "Built and deployed HealRoute in under 48 hours, an app that helps users find the closest and most affordable hospital covered by their insurance. Led MVP development, contributed to the pitch deck, and refined the product with mentor and user feedback throughout the weekend.",
+    link: "https://www.linkedin.com/posts/trishanu-roy_wny48-startupweekend-buildinpublic-ugcPost-7452730076783337472-oHOk?utm_source=share&utm_medium=member_desktop&rcm=ACoAADCfICsBeKb1olSvTaH664RNvQwL4J6brHA"
+  },
+  {
     id: "lockwood-design-challenge",
     title: "RoomScout",
     event: "UB Lockwood Library Design Challenge",

@@ -1,0 +1,4 @@
+node_modules/
+/dist/
+/public/memoriq.png
+.DS_Store

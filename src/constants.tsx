@@ -17,6 +17,16 @@ export const PERSONAL_DETAILS = {
 
 export const PROJECTS: Project[] = [
   {
+    id: "memoriq",
+    title: "MemoriQ",
+    category: "Embedded AI",
+    description: "An AI-powered wearable assistant designed to support individuals living with dementia and Alzheimer's disease. Combines computer vision, facial recognition, and conversational AI to provide contextual memory assistance, personalized reminders, and relationship recognition.",
+    tech: ["Computer Vision", "Voice AI", "Embedded Systems", "Artificial Intelligence", "Facial Recognition", "Rapid Prototyping"],
+    image: "https://res.cloudinary.com/dhvtvqbnn/image/upload/v1781549578/MemoriQ_Cognitive_Companion_Presentation_z2pdg3.png",
+    featured: true,
+    link: "https://www.linkedin.com/posts/trishanu-roy_memoriq-tripleoverflow-hackathon-activity-7471837703894994945-HCp2"
+  },
+  {
     id: "hasthavani",
     title: "Hasthavani",
     category: "Embedded AI",
@@ -413,6 +423,14 @@ export const CERTIFICATIONS: Certification[] = [
 ];
 
 export const ACHIEVEMENTS: Achievement[] = [
+  {
+    id: "memoriq-stanley",
+    title: "MemoriQ (AI Assistive Wearable)",
+    event: "Stanley College Hackathon",
+    result: "2nd Place • ₹20,000 Prize",
+    description: "Developed MemoriQ, an AI-powered wearable assistant designed to support individuals living with dementia and Alzheimer's disease using computer vision, real-time facial recognition, and voice-based conversational support.",
+    link: "https://www.linkedin.com/posts/trishanu-roy_memoriq-tripleoverflow-hackathon-activity-7471837703894994945-HCp2"
+  },
   {
     id: "healroute-wny48",
     title: "HealRoute",

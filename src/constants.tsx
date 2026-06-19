@@ -598,7 +598,15 @@ export const IMPACT: ImpactItem[] = [
     description: "Delivered interactive webinar on IoT/Robotics fundamentals and designed hands-on activities.",
     type: "Speaking",
     link: "https://www.linkedin.com/posts/trishanu-roy_iot-robotics-webinar-activity-7398526327391199233-_aFI?utm_source=share&utm_medium=member_desktop&rcm=ACoAADCfICsBeKb1olSvTaH664RNvQwL4J6brHA"
-  }
+  },
+  {
+    id: "ai-agents-seminar",
+    title: "Public Speaker – AI Agents Seminar",
+    context: "Gatik Jr. College (2026)",
+    description: "Delivered an interactive seminar on AI Agents to students across multiple grades, introducing them to the future of artificial intelligence, automation, entrepreneurship, and emerging technologies. Shared personal experiences, lessons from building startups and AI projects, and provided career guidance to aspiring innovators. Conducted one-on-one interactions with students, answering questions related to technology, higher education, startups, and personal growth. Inspired hundreds of students through a combination of technical knowledge and personal storytelling, receiving overwhelmingly positive feedback. Awarded a Letter of Appreciation by Gatik Jr. College in recognition of contributions to student development and technology education.",
+    type: "Speaking",
+    link: "https://www.linkedin.com/posts/trishanu-roy_ai-aiagents-artificialintelligence-ugcPost-7473676395898933249-b665/",
+  },
 ];
 
 export const HASTHAVANI = {

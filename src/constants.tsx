@@ -607,6 +607,14 @@ export const IMPACT: ImpactItem[] = [
     type: "Speaking",
     link: "https://www.linkedin.com/posts/trishanu-roy_ai-aiagents-artificialintelligence-ugcPost-7473676395898933249-b665/",
   },
+  {
+    id: "ascent-summit-speaker",
+    title: "Speaker – Ascent 1.0 Startup Summit",
+    context: "Hyderabad (2026)",
+    description: "Shared the entrepreneurial journey of building Hasthavani with over 200 founders, students, and innovators at Ascent 1.0. Emphasized the importance of resilience, consistency, and problem-solving, moving beyond motivational clichés to tell a real story of overcoming failures and taking risks at a young age.",
+    type: "Speaking",
+    link: "https://www.linkedin.com/posts/trishanu-roy_linkedin-entrepreneurship-startups-ugcPost-7478850668858904577-C1pB/?utm_source=share&utm_medium=member_desktop&rcm=ACoAADCfICsBeKb1olSvTaH664RNvQwL4J6brHA"
+  }
 ];
 
 export const HASTHAVANI = {

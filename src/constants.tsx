@@ -614,6 +614,14 @@ export const IMPACT: ImpactItem[] = [
     description: "Shared the entrepreneurial journey of building Hasthavani with over 200 founders, students, and innovators at Ascent 1.0. Emphasized the importance of resilience, consistency, and problem-solving, moving beyond motivational clichés to tell a real story of overcoming failures and taking risks at a young age.",
     type: "Speaking",
     link: "https://www.linkedin.com/posts/trishanu-roy_linkedin-entrepreneurship-startups-ugcPost-7478850668858904577-C1pB/?utm_source=share&utm_medium=member_desktop&rcm=ACoAADCfICsBeKb1olSvTaH664RNvQwL4J6brHA"
+  },
+  {
+    id: "robotics-iot-workshop-nsak",
+    title: "Workshop on Robotics & IoT",
+    context: "Nawab Shah Alam Khan College of Engineering and Technology",
+    description: "Conducted a hands-on workshop on Robotics, IoT, Edge Computing, and AI for engineering students. Demonstrated a live AI application using ESP32-CAM and guided students in designing and pitching their own hardware solutions. Shared a roadmap for beginners and personal project experiences.",
+    type: "Speaking",
+    link: "https://www.linkedin.com/posts/trishanu-roy_robotics-iot-artificialintelligence-activity-7486479284392550400-bEdF?utm_source=share&utm_medium=member_desktop&rcm=ACoAADCfICsBeKb1olSvTaH664RNvQwL4J6brHA"
   }
 ];
 

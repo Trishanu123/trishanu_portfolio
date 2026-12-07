@@ -27,11 +27,13 @@ const Impact: React.FC = () => {
         </h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {media.map((item) => (
-            <motion.div 
+            <motion.a
               key={item.id}
+              href={item.link || undefined}
+              target={item.link ? '_blank' : undefined}
+              rel={item.link ? 'noopener noreferrer' : undefined}
               whileHover={{ scale: 1.02 }}
-              className="glass-panel p-8 rounded-2xl relative overflow-hidden group cursor-pointer border border-white/5 hover:border-neon-magenta/50"
-              onClick={() => item.link && window.open(item.link, '_blank')}
+              className="block glass-panel p-8 rounded-2xl relative overflow-hidden group border border-white/5 hover:border-neon-magenta/50"
             >
               <div className="absolute inset-0 bg-neon-magenta/5 group-hover:bg-neon-magenta/10 transition-colors" />
               <div className="relative z-10">
@@ -44,7 +46,7 @@ const Impact: React.FC = () => {
                   </div>
                 )}
               </div>
-            </motion.div>
+            </motion.a>
           ))}
         </div>
       </section>

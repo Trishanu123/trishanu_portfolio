@@ -3,6 +3,9 @@ import { motion } from 'framer-motion';
 import { EXPERIENCE, EDUCATION, CERTIFICATIONS, SKILLS } from '../constants';
 import { Briefcase, GraduationCap, Award, Code, ExternalLink } from 'lucide-react';
 
+// Some skills appear under more than one category; list each once here.
+const UNIQUE_SKILLS = Array.from(new Set(SKILLS.map((s) => s.name)));
+
 const Resume: React.FC = () => {
   return (
     <div className="min-h-screen pt-32 pb-20 px-6 max-w-5xl mx-auto">
@@ -98,9 +101,9 @@ const Resume: React.FC = () => {
             <Code /> Technical Proficiency
           </h2>
           <div className="flex flex-wrap gap-3">
-            {SKILLS.map((skill) => (
-              <span key={skill.name} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-sm text-gray-300 font-mono">
-                {skill.name}
+            {UNIQUE_SKILLS.map((name) => (
+              <span key={name} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-sm text-gray-300 font-mono">
+                {name}
               </span>
             ))}
           </div>

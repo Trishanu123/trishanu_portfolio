@@ -1,80 +1,77 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { ACHIEVEMENTS, CERTIFICATIONS } from '../constants';
-import { Trophy, Award, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
+import { linkLabel, splitResult } from '../utils/links';
 
 const Achievements: React.FC = () => {
   return (
-    <div className="min-h-screen pt-32 pb-20 px-6 max-w-6xl mx-auto">
-       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center mb-16"
-      >
-        <h1 className="text-5xl md:text-6xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-yellow-400 to-yellow-600">
-          Hall of Fame
-        </h1>
-        <p className="text-gray-400">Honors, Awards, and Certifications.</p>
-      </motion.div>
+    <div className="max-w-6xl mx-auto px-6 pt-32 md:pt-40 pb-12">
+      <PageHeader
+        title="Awards and certifications"
+        intro="Results from hackathons and startup pitch competitions, plus courses and certifications."
+      />
 
-      <div className="grid md:grid-cols-2 gap-12">
-        {/* Competitions */}
-        <motion.div 
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.2 }}
-        >
-          <h2 className="text-2xl font-bold mb-8 flex items-center gap-3">
-            <Trophy className="text-yellow-500" /> Competitions
-          </h2>
-          <div className="space-y-6">
-            {ACHIEVEMENTS.map((achievement) => (
-              <div key={achievement.id} className="glass-panel p-6 rounded-xl border-l-4 border-yellow-500 relative overflow-hidden group">
-                <div className="absolute top-0 right-0 p-10 bg-yellow-500/10 blur-xl rounded-full -mr-10 -mt-10 group-hover:bg-yellow-500/20 transition-colors" />
-                <h3 className="text-xl font-bold text-white relative z-10">{achievement.title}</h3>
-                <p className="text-yellow-500 font-mono text-sm mb-1 relative z-10">{achievement.result}</p>
-                <p className="text-gray-400 text-sm mb-3 relative z-10">{achievement.event}</p>
-                {achievement.description && (
-                  <p className="text-sm text-gray-300 mb-3 leading-relaxed relative z-10">{achievement.description}</p>
-                )}
-                {achievement.link && (
-                  <a href={achievement.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white relative z-10">
-                    See Post <ExternalLink size={14} />
-                  </a>
-                )}
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Certifications (Reused from Resume but styled differently) */}
-        <motion.div 
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.3 }}
-        >
-          <h2 className="text-2xl font-bold mb-8 flex items-center gap-3">
-            <Award className="text-neon-cyan" /> Top Certifications
-          </h2>
-          <div className="space-y-6">
-             {CERTIFICATIONS.map((cert, i) => (
-              <div key={i} className="glass-panel p-6 rounded-xl border-l-4 border-neon-cyan hover:bg-white/5 transition-colors">
-                <h3 className="text-xl font-bold text-white">{cert.name}</h3>
-                <div className="flex justify-between items-center text-sm text-gray-400 mt-1 mb-2">
-                  <span>{cert.issuer}</span>
-                  <span className="font-mono text-neon-cyan">{cert.year}</span>
+      <section aria-labelledby="competitions-heading" className="mb-20">
+        <h2 id="competitions-heading" className="font-display font-extrabold text-2xl md:text-3xl text-silk mb-8">
+          Competitions
+        </h2>
+        <ul className="grid md:grid-cols-2 gap-6">
+          {ACHIEVEMENTS.map((a) => {
+            const { headline, detail } = splitResult(a.result);
+            return (
+              <li key={a.id} className="surface rounded-lg p-6 md:p-7 flex flex-col">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-4">
+                  <p className="font-display font-extrabold text-xl md:text-2xl text-gold">{headline}</p>
+                  {detail && <p className="text-sm font-medium text-trace">{detail}</p>}
                 </div>
-                <p className="text-sm text-gray-400 mb-3">{cert.description}</p>
-                 {cert.link && (
-                  <a href={cert.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-neon-cyan hover:underline">
-                    Verify <ExternalLink size={14} />
+                <h3 className="text-lg font-semibold text-silk">{a.title}</h3>
+                <p className="text-muted mb-4">{a.event}</p>
+                {a.description && <p className="text-muted leading-relaxed mb-5">{a.description}</p>}
+                {a.link && (
+                  <a
+                    href={a.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto inline-flex items-center gap-2 text-sm font-medium text-gold hover:text-silk transition-colors"
+                  >
+                    {linkLabel(a.link)} <ExternalLink size={14} aria-hidden="true" />
                   </a>
                 )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section aria-labelledby="certs-heading">
+        <h2 id="certs-heading" className="font-display font-extrabold text-2xl md:text-3xl text-silk mb-8">
+          Certifications
+        </h2>
+        <ul className="border-t border-line">
+          {CERTIFICATIONS.map((cert) => (
+            <li key={cert.name} className="grid md:grid-cols-[1fr_auto] gap-2 md:gap-8 py-6 border-b border-line">
+              <div>
+                <h3 className="text-lg font-semibold text-silk">{cert.name}</h3>
+                <p className="text-muted">
+                  {cert.issuer}, {cert.year}
+                </p>
+                {cert.description && <p className="text-muted mt-2">{cert.description}</p>}
               </div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
+              {cert.link && (
+                <a
+                  href={cert.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="self-start inline-flex items-center gap-2 text-sm font-medium text-gold hover:text-silk transition-colors"
+                >
+                  {linkLabel(cert.link)} <ExternalLink size={14} aria-hidden="true" />
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 };

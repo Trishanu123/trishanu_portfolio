@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import ProjectCard from '../components/ProjectCard';
 import { PERSONAL_DETAILS, PROJECTS, SKILLS, FUN_FACT } from '../constants';
+import { optimizedImage } from '../utils/image';
 import { ArrowRight, Terminal, Cpu, Code, Layers, Wrench, Globe, PenTool, Sparkles } from 'lucide-react';
 
 // three.js is large; load the decorative particle field after the page renders.
@@ -110,8 +111,11 @@ const Home: React.FC = () => {
                 
                 {/* Image */}
                 <img 
-                  src={PERSONAL_DETAILS.profileImage} 
+                  src={optimizedImage(PERSONAL_DETAILS.profileImage, 768)}
                   alt={PERSONAL_DETAILS.name}
+                  width={384}
+                  height={384}
+                  fetchPriority="high"
                   className="w-full h-full object-cover rounded-full border-2 border-white/10 relative z-10 shadow-2xl"
                 />
               </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { IMPACT, HASTHAVANI } from '../constants';
+import { optimizedImage } from '../utils/image';
 import { Newspaper, Mic, Users, ExternalLink, Quote, Activity, HeartHandshake } from 'lucide-react';
 
 const Impact: React.FC = () => {
@@ -119,8 +120,10 @@ const Impact: React.FC = () => {
              {HASTHAVANI.heroImage ? (
                 <div className="relative w-full h-full overflow-hidden rounded-2xl">
                     <img 
-                      src={HASTHAVANI.heroImage} 
-                      alt="Hasthavani Device" 
+                      src={optimizedImage(HASTHAVANI.heroImage, 1000)}
+                      alt="Hasthavani sign-language translator glove"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
@@ -168,8 +171,12 @@ const Impact: React.FC = () => {
                  <div className="flex items-center gap-6 mb-6">
                     {member.image && (
                         <img 
-                            src={member.image} 
-                            alt={member.name} 
+                            src={optimizedImage(member.image, 160)}
+                            alt={member.name}
+                            width={80}
+                            height={80}
+                            loading="lazy"
+                            decoding="async"
                             className="w-20 h-20 rounded-full object-cover border-2 border-neon-cyan/50"
                         />
                     )}

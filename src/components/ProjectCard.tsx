@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Github, ExternalLink } from 'lucide-react';
 import { Project } from '../types';
+import { optimizedImage } from '../utils/image';
 
 interface Props {
   project: Project;
@@ -20,10 +21,11 @@ const ProjectCard: React.FC<Props> = ({ project }) => {
     >
       <div className="relative h-64 overflow-hidden shrink-0 bg-black/20 flex items-center justify-center">
         <img 
-          src={project.image} 
-          alt={project.title} 
+          src={optimizedImage(project.image, 800)}
+          alt={project.title}
           className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
           loading="lazy"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
         <div className="absolute bottom-4 left-4">

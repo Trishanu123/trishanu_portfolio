@@ -6,11 +6,31 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 
 // Secondary pages are split into their own chunks and loaded on demand.
-const Projects = lazy(() => import('./pages/Projects'));
-const Contact = lazy(() => import('./pages/Contact'));
-const Resume = lazy(() => import('./pages/Resume'));
-const Achievements = lazy(() => import('./pages/Achievements'));
-const Impact = lazy(() => import('./pages/Impact'));
+// If a chunk is missing (the site was redeployed while this tab was open),
+// reload once to pick up the new version instead of showing a blank page.
+const RELOAD_KEY = 'chunk-reload';
+const lazyPage = (load: () => Promise<{ default: React.ComponentType }>) =>
+  lazy(() =>
+    load()
+      .then((module) => {
+        sessionStorage.removeItem(RELOAD_KEY);
+        return module;
+      })
+      .catch((error) => {
+        if (!sessionStorage.getItem(RELOAD_KEY)) {
+          sessionStorage.setItem(RELOAD_KEY, '1');
+          window.location.reload();
+          return new Promise<never>(() => {});
+        }
+        throw error;
+      })
+  );
+
+const Projects = lazyPage(() => import('./pages/Projects'));
+const Contact = lazyPage(() => import('./pages/Contact'));
+const Resume = lazyPage(() => import('./pages/Resume'));
+const Achievements = lazyPage(() => import('./pages/Achievements'));
+const Impact = lazyPage(() => import('./pages/Impact'));
 
 const PageFallback = () => <div className="min-h-screen" aria-busy="true" />;
 
@@ -18,7 +38,7 @@ const SITE_TITLE = 'Trishanu Roy | AI/ML Engineer & Robotics Innovator';
 const PAGE_TITLES: Record<string, string> = {
   '/cv': 'CV',
   '/projects': 'Projects',
-  '/achievements': 'Achievements',
+  '/achievements': 'Awards',
   '/impact': 'Impact & Outreach',
   '/contact': 'Contact',
 };
@@ -37,7 +57,7 @@ const RouteEffects = () => {
 const App: React.FC = () => {
   return (
     <MotionConfig reducedMotion="user">
-    <div className="bg-bg-dark text-white min-h-screen font-sans selection:bg-neon-cyan selection:text-black">
+    <div className="bg-ink text-silk min-h-screen font-sans">
       <a
         href="#main-content"
         onClick={(e) => {
@@ -45,7 +65,7 @@ const App: React.FC = () => {
           e.preventDefault();
           document.getElementById('main-content')?.focus();
         }}
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded focus:bg-neon-cyan focus:text-black focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded focus:bg-gold focus:text-ink focus:font-semibold"
       >
         Skip to content
       </a>
@@ -69,8 +89,6 @@ const App: React.FC = () => {
 
       <Footer />
       
-      {/* Background grain texture effect */}
-      <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-[60] grain" aria-hidden="true" />
     </div>
     </MotionConfig>
   );

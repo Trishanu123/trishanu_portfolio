@@ -1,49 +1,72 @@
 import React from 'react';
-import { Github, Linkedin, Instagram, Youtube } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Github, Linkedin, Instagram, Youtube, Mail } from 'lucide-react';
 import { PERSONAL_DETAILS } from '../constants';
+
+const socials = [
+  { name: 'GitHub', icon: Github, url: PERSONAL_DETAILS.socials.github },
+  { name: 'LinkedIn', icon: Linkedin, url: PERSONAL_DETAILS.socials.linkedin },
+  { name: 'Instagram', icon: Instagram, url: PERSONAL_DETAILS.socials.instagram },
+  { name: 'YouTube', icon: Youtube, url: PERSONAL_DETAILS.socials.youtube },
+];
 
 const Footer: React.FC = () => {
   return (
-    <footer className="w-full py-12 border-t border-white/5 bg-black/80 backdrop-blur-sm mt-20">
-      <div className="max-w-7xl mx-auto px-6 flex justify-center items-center">
-        <div className="flex gap-10">
-          <a 
-            href={PERSONAL_DETAILS.socials.github} 
-            target="_blank" 
-            rel="noreferrer" 
-            className="text-gray-400 hover:text-neon-cyan transition-all transform hover:scale-125"
-            aria-label="GitHub"
-          >
-            <Github size={32} />
-          </a>
-          <a 
-            href={PERSONAL_DETAILS.socials.linkedin} 
-            target="_blank" 
-            rel="noreferrer" 
-            className="text-gray-400 hover:text-blue-500 transition-all transform hover:scale-125"
-            aria-label="LinkedIn"
-          >
-            <Linkedin size={32} />
-          </a>
-          <a 
-            href={PERSONAL_DETAILS.socials.instagram} 
-            target="_blank" 
-            rel="noreferrer" 
-            className="text-gray-400 hover:text-pink-500 transition-all transform hover:scale-125"
-            aria-label="Instagram"
-          >
-            <Instagram size={32} />
-          </a>
-          <a 
-            href={PERSONAL_DETAILS.socials.youtube} 
-            target="_blank" 
-            rel="noreferrer" 
-            className="text-gray-400 hover:text-red-600 transition-all transform hover:scale-125"
-            aria-label="YouTube"
-          >
-            <Youtube size={32} />
-          </a>
+    <footer className="border-t border-line mt-24">
+      <div className="max-w-6xl mx-auto px-6 py-12 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <p className="font-display font-bold text-xl text-silk mb-2">{PERSONAL_DETAILS.name}</p>
+          <p className="text-muted max-w-sm leading-relaxed">
+            Computer Science at the University at Buffalo. Building AI hardware for accessibility and social impact.
+          </p>
         </div>
+
+        <nav aria-label="Footer">
+          <p className="text-sm font-semibold text-silk mb-3">Pages</p>
+          <ul className="grid grid-cols-2 gap-y-2 text-muted">
+            {[
+              ['Home', '/'],
+              ['Projects', '/projects'],
+              ['Awards', '/achievements'],
+              ['Impact', '/impact'],
+              ['CV', '/cv'],
+              ['Contact', '/contact'],
+            ].map(([name, path]) => (
+              <li key={path}>
+                <Link to={path} className="hover:text-gold transition-colors">{name}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <p className="text-sm font-semibold text-silk mb-3">Get in touch</p>
+          <a
+            href={`mailto:${PERSONAL_DETAILS.email}`}
+            className="inline-flex items-center gap-2 text-muted hover:text-gold transition-colors mb-4 break-all"
+          >
+            <Mail size={16} aria-hidden="true" /> {PERSONAL_DETAILS.email}
+          </a>
+          <div className="flex gap-2">
+            {socials.map(({ name, icon: Icon, url }) => (
+              <a
+                key={name}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={name}
+                className="grid place-items-center w-10 h-10 rounded-md border border-line text-muted hover:text-gold hover:border-gold/60 transition-colors"
+              >
+                <Icon size={18} />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="border-t border-line">
+        <p className="max-w-6xl mx-auto px-6 py-5 text-sm text-dim">
+          © {new Date().getFullYear()} {PERSONAL_DETAILS.name}
+        </p>
       </div>
     </footer>
   );

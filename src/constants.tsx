@@ -27,6 +27,17 @@ export const PROJECTS: Project[] = [
     link: "https://www.linkedin.com/posts/trishanu-roy_memoriq-tripleoverflow-hackathon-activity-7471837703894994945-HCp2"
   },
   {
+    id: "ai-for-good-noco",
+    title: "AI Renewable Energy Advisor (NOCO)",
+    category: "AI/ML",
+    description: "AI-powered website that helps NOCO decide which renewable energy source to install, based on the details of their building and their utility bill. Won 1st Place (NOCO problem statement) at the AI for Good 2026 competition at University at Buffalo.",
+    tech: ["AI", "Web Dev", "Climate Tech", "Energy Efficiency"],
+    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop",
+    featured: false,
+    link: "https://lnkd.in/p/gfmqjcVj",
+    github: "https://github.com/Trishanu123/aiforgood"
+  },
+  {
     id: "hasthavani",
     title: "Hasthavani",
     category: "Embedded AI",

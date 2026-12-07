@@ -34,7 +34,7 @@ const Contact: React.FC = () => {
               <Mail size={24} />
             </div>
             <div>
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-1">Email</h3>
+              <h3 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-1">Email</h3>
               <a href={`mailto:${PERSONAL_DETAILS.email}`} className="text-white font-medium break-all hover:text-neon-cyan transition-colors">{PERSONAL_DETAILS.email}</a>
             </div>
           </div>
@@ -44,7 +44,7 @@ const Contact: React.FC = () => {
               <Phone size={24} />
             </div>
             <div>
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-1">Phone</h3>
+              <h3 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-1">Phone</h3>
               <a href={`tel:${phoneDigits}`} className="block text-white font-medium mb-1 hover:text-neon-magenta transition-colors">{PERSONAL_DETAILS.phone}</a>
               <a
                 href={`https://wa.me/${whatsappNumber}`}
@@ -63,7 +63,7 @@ const Contact: React.FC = () => {
               <MapPin size={24} />
             </div>
             <div>
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-1">Location</h3>
+              <h3 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-1">Location</h3>
               <p className="text-white font-medium">{PERSONAL_DETAILS.location}</p>
             </div>
           </div>

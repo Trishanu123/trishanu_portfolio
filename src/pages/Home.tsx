@@ -76,7 +76,7 @@ const Home: React.FC = () => {
               transition={{ duration: 1 }}
               className="order-2 md:order-1 text-center md:text-left flex-1"
             >
-              <h2 className="text-neon-cyan font-mono mb-4 text-sm tracking-[0.3em] uppercase">System Online</h2>
+              <p className="text-neon-cyan font-mono mb-4 text-sm tracking-[0.3em] uppercase">System Online</p>
               <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-200 to-gray-500 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
                 {PERSONAL_DETAILS.name}
               </h1>

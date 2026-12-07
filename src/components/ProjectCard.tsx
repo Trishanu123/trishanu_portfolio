@@ -41,7 +41,7 @@ const ProjectCard: React.FC<Props> = ({ project }) => {
         
         <div className="flex flex-wrap gap-2 mb-6">
           {project.tech.slice(0, 3).map(t => (
-            <span key={t} className="text-xs text-gray-500 font-mono">#{t}</span>
+            <span key={t} className="text-xs text-gray-400 font-mono">#{t}</span>
           ))}
         </div>
 

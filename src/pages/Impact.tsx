@@ -64,7 +64,7 @@ const Impact: React.FC = () => {
                 {item.type === 'Speaking' ? <Mic size={28} /> : <Users size={28} />}
               </div>
               <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-              <p className="text-sm font-mono text-gray-500 mb-3">{item.context}</p>
+              <p className="text-sm font-mono text-gray-400 mb-3">{item.context}</p>
               <p className="text-gray-400 text-sm mb-4 line-clamp-4">{item.description}</p>
               {item.link && (
                 <a href={item.link} target="_blank" rel="noreferrer" className="text-xs text-white hover:text-neon-cyan flex items-center gap-2 uppercase tracking-wide">
@@ -147,7 +147,7 @@ const Impact: React.FC = () => {
           {HASTHAVANI.stats.map((stat, i) => (
              <div key={i} className="glass-panel p-6 rounded-xl border border-white/5 text-center">
                 <div className="text-2xl md:text-3xl font-bold text-white mb-1">{stat.value}</div>
-                <div className="text-xs font-mono text-gray-500 uppercase">{stat.label}</div>
+                <div className="text-xs font-mono text-gray-400 uppercase">{stat.label}</div>
              </div>
           ))}
         </div>
@@ -193,7 +193,7 @@ const Impact: React.FC = () => {
 
         {/* Partners */}
         <div className="mb-24 text-center">
-           <h3 className="text-2xl font-bold mb-8 text-gray-500">RECOGNIZED & SUPPORTED BY</h3>
+           <h3 className="text-2xl font-bold mb-8 text-gray-400">RECOGNIZED & SUPPORTED BY</h3>
            <div className="flex flex-wrap justify-center gap-4 md:gap-8">
              {HASTHAVANI.partners.map((partner) => (
                <span key={partner} className="px-6 py-3 rounded-full bg-white/5 border border-white/10 text-gray-300 font-mono text-sm hover:border-white/30 transition-colors cursor-default">

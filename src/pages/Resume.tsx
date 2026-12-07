@@ -56,7 +56,7 @@ const Resume: React.FC = () => {
                 <div className="absolute -left-[5px] top-2 w-2.5 h-2.5 bg-neon-cyan rounded-full" />
                 <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-1">
                   <h3 className="text-xl font-bold text-white">{exp.role}</h3>
-                  <span className="text-sm font-mono text-gray-500">{exp.duration}</span>
+                  <span className="text-sm font-mono text-gray-400">{exp.duration}</span>
                 </div>
                 <h4 className="text-neon-magenta text-sm mb-4">{exp.company}</h4>
                 <ul className="list-disc list-inside text-gray-400 space-y-1 text-sm">

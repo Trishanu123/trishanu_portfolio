@@ -1,6 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -25,11 +25,23 @@ const ScrollToTop = () => {
 
 const App: React.FC = () => {
   return (
+    <MotionConfig reducedMotion="user">
     <div className="bg-bg-dark text-white min-h-screen font-sans selection:bg-neon-cyan selection:text-black">
+      <a
+        href="#main-content"
+        onClick={(e) => {
+          // HashRouter owns the URL hash, so move focus manually.
+          e.preventDefault();
+          document.getElementById('main-content')?.focus();
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded focus:bg-neon-cyan focus:text-black focus:font-semibold"
+      >
+        Skip to content
+      </a>
       <ScrollToTop />
       <Navbar />
       
-      <main className="relative z-10">
+      <main id="main-content" tabIndex={-1} className="relative z-10 outline-none">
         <AnimatePresence mode="wait">
           <Suspense fallback={<PageFallback />}>
           <Routes>
@@ -47,8 +59,9 @@ const App: React.FC = () => {
       <Footer />
       
       {/* Background grain texture effect */}
-      <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-[60] grain" />
+      <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-[60] grain" aria-hidden="true" />
     </div>
+    </MotionConfig>
   );
 };
 

@@ -14,11 +14,22 @@ const Impact = lazy(() => import('./pages/Impact'));
 
 const PageFallback = () => <div className="min-h-screen" aria-busy="true" />;
 
-// Helper to scroll to top on route change
-const ScrollToTop = () => {
+const SITE_TITLE = 'Trishanu Roy | AI/ML Engineer & Robotics Innovator';
+const PAGE_TITLES: Record<string, string> = {
+  '/cv': 'CV',
+  '/projects': 'Projects',
+  '/achievements': 'Achievements',
+  '/impact': 'Impact & Outreach',
+  '/contact': 'Contact',
+};
+
+// Scroll to top and update the tab title on route change
+const RouteEffects = () => {
   const { pathname } = useLocation();
   React.useEffect(() => {
     window.scrollTo(0, 0);
+    const page = PAGE_TITLES[pathname];
+    document.title = page ? `${page} | Trishanu Roy` : SITE_TITLE;
   }, [pathname]);
   return null;
 };
@@ -38,7 +49,7 @@ const App: React.FC = () => {
       >
         Skip to content
       </a>
-      <ScrollToTop />
+      <RouteEffects />
       <Navbar />
       
       <main id="main-content" tabIndex={-1} className="relative z-10 outline-none">

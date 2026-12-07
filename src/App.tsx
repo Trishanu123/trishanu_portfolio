@@ -1,14 +1,18 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import Projects from './pages/Projects';
-import Contact from './pages/Contact';
-import Resume from './pages/Resume';
-import Achievements from './pages/Achievements';
-import Impact from './pages/Impact';
+
+// Secondary pages are split into their own chunks and loaded on demand.
+const Projects = lazy(() => import('./pages/Projects'));
+const Contact = lazy(() => import('./pages/Contact'));
+const Resume = lazy(() => import('./pages/Resume'));
+const Achievements = lazy(() => import('./pages/Achievements'));
+const Impact = lazy(() => import('./pages/Impact'));
+
+const PageFallback = () => <div className="min-h-screen" aria-busy="true" />;
 
 // Helper to scroll to top on route change
 const ScrollToTop = () => {
@@ -27,6 +31,7 @@ const App: React.FC = () => {
       
       <main className="relative z-10">
         <AnimatePresence mode="wait">
+          <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/cv" element={<Resume />} />
@@ -35,6 +40,7 @@ const App: React.FC = () => {
             <Route path="/impact" element={<Impact />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>
+          </Suspense>
         </AnimatePresence>
       </main>
 

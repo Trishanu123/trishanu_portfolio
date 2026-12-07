@@ -1,12 +1,29 @@
-import React from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import Hero3D from '../components/Hero3D';
 import ProjectCard from '../components/ProjectCard';
 import { PERSONAL_DETAILS, PROJECTS, SKILLS, FUN_FACT } from '../constants';
 import { ArrowRight, Terminal, Cpu, Code, Layers, Wrench, Globe, PenTool, Sparkles } from 'lucide-react';
 
+// three.js is large; load the decorative particle field after the page renders.
+const Hero3D = lazy(() => import('../components/Hero3D'));
+
+const usePrefersReducedMotion = () => {
+  const query = '(prefers-reduced-motion: reduce)';
+  const [reduced, setReduced] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(query).matches
+  );
+  useEffect(() => {
+    const mql = window.matchMedia(query);
+    const onChange = () => setReduced(mql.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
+  return reduced;
+};
+
 const Home: React.FC = () => {
+  const reducedMotion = usePrefersReducedMotion();
   const featuredProjects = PROJECTS.filter(p => p.featured).slice(0, 3);
   
   // Categorization logic for skills with updated categories
@@ -42,7 +59,11 @@ const Home: React.FC = () => {
     <div className="relative w-full">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 md:pt-0">
-        <Hero3D />
+        {!reducedMotion && (
+          <Suspense fallback={null}>
+            <Hero3D />
+          </Suspense>
+        )}
         
         <div className="z-10 px-6 max-w-7xl w-full">
           <div className="flex flex-col md:flex-row items-center justify-center gap-12 lg:gap-24">

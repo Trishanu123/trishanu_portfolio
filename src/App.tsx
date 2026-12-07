@@ -47,7 +47,7 @@ const App: React.FC = () => {
       <Footer />
       
       {/* Background grain texture effect */}
-      <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-[60] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+      <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-[60] grain" />
     </div>
   );
 };

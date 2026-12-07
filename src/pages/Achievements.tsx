@@ -42,6 +42,11 @@ const Achievements: React.FC = () => {
                     See Post <ExternalLink size={14} />
                   </a>
                 )}
+                {achievement.github && (
+                  <a href={achievement.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white relative z-10 ml-4">
+                    View Code <ExternalLink size={14} />
+                  </a>
+                )}
               </div>
             ))}
           </div>

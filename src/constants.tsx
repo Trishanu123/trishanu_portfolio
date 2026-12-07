@@ -30,8 +30,8 @@ export const PROJECTS: Project[] = [
     id: "hasthavani",
     title: "Hasthavani",
     category: "Embedded AI",
-    description: "A glove-based system converting Indian Sign Language to speech/text using MPU6050, flex sensors, and ESP32 S3. Secured ₹3.8L funding from Intel & Gatik. Co-Founder.",
-    tech: ["ESP32", "TinyML", "C++", "Python", "Sensors"],
+    description: "A glove-based system converting Indian Sign Language to speech/text using MPU6050, flex sensors, and ESP32 S3. Secured ₹3.8L funding from Intel & Gatik. Co-Founder. Built over a year at T-Works and IIIT Hyderabad: custom PCB/motherboard design, hand-soldered SMD components, 3D printing, laser cutting, and Fusion 360 CAD.",
+    tech: ["ESP32", "TinyML", "C++", "Python", "Sensors", "PCB Design", "3D Printing", "Fusion 360"],
     image: "https://res.cloudinary.com/dhvtvqbnn/image/upload/v1765657027/Hasthavani_Image_Mar_23_2025_oc40u3.jpg",
     featured: true,
     link: "https://www.linkedin.com/posts/trishanu-roy_hasthavani-aiforgood-innovation-activity-7309117787329703937-mi2m",
@@ -51,8 +51,8 @@ export const PROJECTS: Project[] = [
     id: "smart-cane",
     title: "Smart Cane",
     category: "IoT",
-    description: "Advanced cane with LiDAR obstacle sensing, OCR for reading text, and voice navigation. Winner of 2 prizes at MakeCU Columbia University.",
-    tech: ["Solana", "DigitalOcean", "OCR", "IoT", "LiDAR"],
+    description: "Advanced cane with LiDAR obstacle sensing, camera-based OCR for reading text, voice navigation, and smartphone connectivity. Winner of 2 prizes at MakeCU Columbia University.",
+    tech: ["Solana", "DigitalOcean", "OCR", "IoT", "LiDAR", "ROS", "SLAM", "Jetson Nano", "Raspberry Pi 5", "3D Printing & CAD"],
     image: "https://res.cloudinary.com/dhvtvqbnn/image/upload/v1765653631/pic4_jzmdfo.jpg",
     featured: true,
     link: "https://www.linkedin.com/posts/trishanu-roy_makecu-columbiauniversity-hardwarehackathon-activity-7393520952183021568-gp08"
@@ -61,18 +61,27 @@ export const PROJECTS: Project[] = [
     id: "loan-recovery-ai",
     title: "AI Loan Recovery Agent",
     category: "AI/NLP",
-    description: "Autonomous voice agent for bank loans using Whisper, Flask, and Twilio. Handles end-to-end conversations, negotiation, and logging.",
-    tech: ["Whisper", "LLMs", "Flask", "Twilio", "NLP"],
+    description: "Autonomous voice agent for bank loans using Whisper, Flask, and Twilio with a custom-trained LLM. Handles end-to-end conversations, negotiation, and logging.",
+    tech: ["Whisper", "LLMs", "Custom LLM Training", "Flask", "Twilio", "NLP"],
     image: "https://stewarttownsend.com/wp-content/uploads/2024/10/debt-recovery-ai-agents.jpg",
     featured: true,
     github: "https://github.com/Trishanu123/Ai_bank_calling_bot"
   },
   {
+    id: "hr-pdf-chatbot",
+    title: "AI-Powered PDF Chatbot for HR",
+    category: "AI/NLP",
+    description: "AI chatbot answering queries about Nestlé's HR policy. Uses Ollama's LLaMA 3 with Chroma DB and HuggingFace embeddings for offline semantic search, plus a Gradio interface for real-time interaction.",
+    tech: ["LangChain", "LLaMA 3", "Ollama", "Chroma DB", "HuggingFace", "Gradio"],
+    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop",
+    featured: false
+  },
+  {
     id: "auto-focus",
     title: "Auto Focus",
     category: "Productivity",
-    description: "AI browser blocking digital distractions via NLP content filtering. 2nd Place National Hackathon winner.",
-    tech: ["NLP", "Web Dev", "AI", "Browser API"],
+    description: "AI browser built from scratch on Chromium, blocking digital distractions via goal tracking and NLP content filtering. 2nd Place National Hackathon winner.",
+    tech: ["NLP", "Web Dev", "AI", "Browser API", "Chromium"],
     image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop",
     featured: true,
     link: "https://www.linkedin.com/posts/trishanu-roy_im-excited-to-share-that-my-team-including-activity-7180149104012931072-jdrq"
@@ -389,6 +398,12 @@ export const SKILLS: Skill[] = [
   { name: "SolidWorks", level: 75, category: "Product Development" },
   { name: "PCB Design (EasyEDA)", level: 85, category: "Product Development" },
   { name: "Robotics (Mechatronics)", level: 90, category: "Product Development" },
+
+  // Soft Skills
+  { name: "Leadership", level: 90, category: "Soft Skills" },
+  { name: "Public Speaking", level: 90, category: "Soft Skills" },
+  { name: "Critical Thinking", level: 90, category: "Soft Skills" },
+  { name: "Team Collaboration", level: 90, category: "Soft Skills" },
 ];
 
 export const CERTIFICATIONS: Certification[] = [
@@ -423,6 +438,31 @@ export const CERTIFICATIONS: Certification[] = [
 ];
 
 export const ACHIEVEMENTS: Achievement[] = [
+  {
+    id: "ai-for-good-noco",
+    title: "AI-Powered Renewable Energy Advisor (NOCO)",
+    event: "AI for Good 2026 – University at Buffalo",
+    result: "1st Place • NOCO Problem Statement",
+    description: "Built an AI-powered website that helps NOCO decide which renewable energy source to install, based on the details of their building and their utility bill.",
+    link: "https://lnkd.in/p/gfmqjcVj",
+    github: "https://github.com/Trishanu123/aiforgood"
+  },
+  {
+    id: "bulls-launch-2026",
+    title: "The Good Crave (Healthy Snacking Brand)",
+    event: "Bulls Launch 2026 – University at Buffalo",
+    result: "2nd Place of 30 Teams • $500 Prize",
+    description: "Pitched The Good Crave, a healthy snacking brand combining nutrition, great taste, and bold Asian flavors. Presented the problem, solution, and business model in a strict 90-second rapid pitch.",
+    link: "https://lnkd.in/p/gPpNwwWq"
+  },
+  {
+    id: "startup-bootcamp-2026",
+    title: "Project Crunch (Healthy Snacking Brand)",
+    event: "Startup Boot Camp 2026",
+    result: "Startup Pitch",
+    description: "Created Project Crunch, a healthy snacking brand selling chickpeas with Indian flavors for the US market.",
+    link: "https://lnkd.in/p/gDBw9f9s"
+  },
   {
     id: "memoriq-stanley",
     title: "MemoriQ (AI Assistive Wearable)",
@@ -616,10 +656,18 @@ export const IMPACT: ImpactItem[] = [
     link: "https://www.linkedin.com/posts/trishanu-roy_linkedin-entrepreneurship-startups-ugcPost-7478850668858904577-C1pB/?utm_source=share&utm_medium=member_desktop&rcm=ACoAADCfICsBeKb1olSvTaH664RNvQwL4J6brHA"
   },
   {
+    id: "gatik-alumni-hackathon-workshop",
+    title: "Guest Speaker – Hackathon Workshop & Alumni Connect",
+    context: "Gatik Junior College (2026)",
+    description: "Invited as a Gatik alumnus to deliver an interactive workshop for aspiring student innovators. Shared the journey from Gatik to international hackathons, highlighting achievements in AI, robotics, and entrepreneurship. Guided first-time hackathon participants on problem-solving, rapid prototyping, effective pitching, and the essential do's and don'ts of hackathons.",
+    type: "Speaking",
+    link: "https://lnkd.in/p/eN6Pq4BM"
+  },
+  {
     id: "robotics-iot-workshop-nsak",
     title: "Workshop on Robotics & IoT",
     context: "Nawab Shah Alam Khan College of Engineering and Technology",
-    description: "Conducted a hands-on workshop on Robotics, IoT, Edge Computing, and AI for engineering students. Demonstrated a live AI application using ESP32-CAM and guided students in designing and pitching their own hardware solutions. Shared a roadmap for beginners and personal project experiences.",
+    description: "Conducted a hands-on workshop on Robotics, IoT, Edge Computing, and AI for 100+ engineering students through live demonstrations, real hardware, and team-based design challenges. Demonstrated an AI-powered ESP32-CAM people-counting system and guided students in designing and pitching their own hardware solutions. Shared a roadmap for beginners and personal project experiences. Awarded a Certificate of Appreciation.",
     type: "Speaking",
     link: "https://www.linkedin.com/posts/trishanu-roy_robotics-iot-artificialintelligence-activity-7486479284392550400-bEdF?utm_source=share&utm_medium=member_desktop&rcm=ACoAADCfICsBeKb1olSvTaH664RNvQwL4J6brHA"
   }

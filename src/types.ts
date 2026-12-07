@@ -30,7 +30,7 @@ export interface Education {
 export interface Skill {
   name: string;
   level: number; // 0-100
-  category: 'Languages' | 'AI/ML' | 'Embedded Systems' | 'Web Development' | 'Tools' | 'Product Development';
+  category: 'Languages' | 'AI/ML' | 'Embedded Systems' | 'Web Development' | 'Tools' | 'Product Development' | 'Soft Skills';
 }
 
 export interface Certification {
@@ -48,6 +48,7 @@ export interface Achievement {
   result: string; // e.g., "1st Place"
   description?: string;
   link?: string;
+  github?: string;
 }
 
 export interface ImpactItem {

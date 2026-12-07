@@ -29,6 +29,7 @@ const About: React.FC = () => {
              Deeply passionate about integrating AI with embedded systems for social impact. 
              Experienced in research, rapid prototyping, and real-world deployment of tech solutions. 
              Dedicated to continuous learning and mentoring peers in technology and innovation.
+             Strong vision to use AI and robotics for inclusivity, accessibility, and solving real-world challenges.
           </p>
           <div className="p-6 glass-panel rounded-xl border-l-4 border-neon-magenta mb-6">
              <h3 className="text-neon-magenta font-mono mb-2 flex items-center gap-2"><Star size={18} /> Fun Fact</h3>

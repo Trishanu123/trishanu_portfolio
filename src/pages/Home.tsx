@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import Hero3D from '../components/Hero3D';
 import ProjectCard from '../components/ProjectCard';
 import { PERSONAL_DETAILS, PROJECTS, SKILLS, FUN_FACT } from '../constants';
-import { ArrowRight, Terminal, Cpu, Code, Layers, Wrench, Globe, PenTool, Sparkles } from 'lucide-react';
+import { ArrowRight, Terminal, Cpu, Code, Layers, Wrench, Globe, PenTool, Sparkles, Users } from 'lucide-react';
 
 const Home: React.FC = () => {
   const featuredProjects = PROJECTS.filter(p => p.featured).slice(0, 3);
@@ -16,7 +16,8 @@ const Home: React.FC = () => {
     'Embedded Systems': { icon: Layers, color: 'text-yellow-400' },
     'Web Development': { icon: Globe, color: 'text-blue-400' },
     'Tools': { icon: Wrench, color: 'text-gray-400' },
-    'Product Development': { icon: PenTool, color: 'text-green-400' }
+    'Product Development': { icon: PenTool, color: 'text-green-400' },
+    'Soft Skills': { icon: Users, color: 'text-pink-400' }
   };
 
   const groupedSkills = SKILLS.reduce((acc, skill) => {
@@ -35,7 +36,8 @@ const Home: React.FC = () => {
     'Embedded Systems',
     'Product Development',
     'Web Development',
-    'Tools'
+    'Tools',
+    'Soft Skills'
   ];
 
   return (
@@ -119,6 +121,7 @@ const Home: React.FC = () => {
             Deeply passionate about integrating AI with embedded systems for social impact. 
             Experienced in research, rapid prototyping, and real-world deployment of tech solutions. 
             Dedicated to continuous learning and mentoring peers in technology and innovation.
+            Strong vision to use AI and robotics for inclusivity, accessibility, and solving real-world challenges.
           </p>
           <div className="inline-block px-6 py-3 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm">
              <p className="text-sm text-neon-magenta font-mono italic">"{FUN_FACT}"</p>

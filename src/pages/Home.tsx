@@ -59,7 +59,7 @@ const Home: React.FC = () => {
   return (
     <div className="relative w-full">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 md:pt-0">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-16 md:pt-0 md:pb-0">
         {!reducedMotion && (
           <Suspense fallback={null}>
             <Hero3D />
@@ -127,7 +127,8 @@ const Home: React.FC = () => {
         <motion.div 
           animate={{ y: [0, 10, 0] }} 
           transition={{ duration: 2, repeat: Infinity }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-gray-600"
+          className="hidden md:block absolute bottom-10 left-1/2 -translate-x-1/2 text-gray-600"
+          aria-hidden="true"
         >
           <div className="w-[1px] h-16 bg-gradient-to-b from-transparent via-gray-500 to-transparent" />
         </motion.div>

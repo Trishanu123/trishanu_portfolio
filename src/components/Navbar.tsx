@@ -1,15 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-
-const navLinks = [
-  { name: 'Home', path: '/' },
-  { name: 'Projects', path: '/projects' },
-  { name: 'Awards', path: '/achievements' },
-  { name: 'Impact', path: '/impact' },
-  { name: 'CV', path: '/cv' },
-];
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Cpu } from 'lucide-react';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -17,7 +9,7 @@ const Navbar: React.FC = () => {
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
+    const handleScroll = () => setScrolled(window.scrollY > 50);
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -28,63 +20,57 @@ const Navbar: React.FC = () => {
     setIsOpen(false);
   }, [location.pathname]);
 
-  const isActive = (path: string) => location.pathname === path;
+  const navLinks = [
+    { name: 'Home', path: '/' },
+    { name: 'CV', path: '/cv' },
+    { name: 'Projects', path: '/projects' },
+    { name: 'Achievements', path: '/achievements' },
+    { name: 'Impact', path: '/impact' },
+    { name: 'Contact', path: '/contact' },
+  ];
 
   return (
-    <nav
-      aria-label="Main"
-      className={`fixed top-0 w-full z-50 transition-colors duration-300 ${
-        scrolled || isOpen ? 'bg-ink/95 backdrop-blur border-b border-line' : 'bg-transparent border-b border-transparent'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
-        <Link to="/" className="flex items-center gap-3 group" aria-label="Trishanu Roy, home">
-          <span
-            aria-hidden="true"
-            className="grid place-items-center w-9 h-9 rounded-md bg-gold text-ink font-display font-extrabold text-sm"
-          >
-            TR
-          </span>
-          <span className="font-display font-bold text-silk text-lg group-hover:text-gold transition-colors">
-            Trishanu Roy
-          </span>
+    <nav aria-label="Main" className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'glass-panel py-3' : 'py-6 bg-transparent'}`}>
+      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        <Link to="/" className="text-xl md:text-2xl font-mono font-bold tracking-tighter text-white flex items-center gap-2 group">
+          <Cpu aria-hidden="true" className="text-neon-cyan group-hover:rotate-180 transition-transform duration-700" />
+          <span className="group-hover:text-neon-cyan transition-colors">TRISHANU</span>
         </Link>
 
-        {/* Desktop */}
-        <div className="hidden lg:flex items-center gap-8">
+        {/* Desktop Nav */}
+        <div className="hidden lg:flex gap-6">
           {navLinks.map((link) => (
             <Link
-              key={link.path}
+              key={link.name}
               to={link.path}
-              aria-current={isActive(link.path) ? 'page' : undefined}
-              className={`text-[15px] font-medium transition-colors ${
-                isActive(link.path) ? 'text-gold' : 'text-muted hover:text-silk'
-              }`}
+              aria-current={location.pathname === link.path ? 'page' : undefined}
+              className={`relative text-xs uppercase tracking-widest font-semibold hover:text-neon-cyan transition-colors ${location.pathname === link.path ? 'text-neon-cyan' : 'text-gray-400'}`}
             >
               {link.name}
+              {location.pathname === link.path && (
+                <motion.div
+                  layoutId="underline"
+                  className="absolute -bottom-1 left-0 w-full h-[2px] bg-neon-cyan shadow-[0_0_10px_#00ffff]"
+                />
+              )}
             </Link>
           ))}
-          <Link
-            to="/contact"
-            aria-current={isActive('/contact') ? 'page' : undefined}
-            className="px-4 py-2 rounded-md bg-gold text-ink text-[15px] font-semibold hover:bg-silk transition-colors"
-          >
-            Contact me
-          </Link>
         </div>
 
+        {/* Mobile Toggle */}
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isOpen}
           aria-controls="mobile-nav"
-          className="lg:hidden text-silk p-2 -mr-2"
+          className="lg:hidden text-white p-2 -mr-2"
         >
           {isOpen ? <X /> : <Menu />}
         </button>
       </div>
 
+      {/* Mobile Nav */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -92,17 +78,16 @@ const Navbar: React.FC = () => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="lg:hidden overflow-hidden border-t border-line"
+            className="lg:hidden glass-panel border-b border-gray-800 overflow-hidden"
           >
-            <div className="flex flex-col px-6 py-4">
-              {[...navLinks, { name: 'Contact', path: '/contact' }].map((link) => (
+            <div className="flex flex-col p-6 gap-4">
+              {navLinks.map((link) => (
                 <Link
-                  key={link.path}
+                  key={link.name}
                   to={link.path}
-                  aria-current={isActive(link.path) ? 'page' : undefined}
-                  className={`py-3 text-lg font-medium border-b border-line/60 last:border-0 ${
-                    isActive(link.path) ? 'text-gold' : 'text-silk'
-                  }`}
+                  onClick={() => setIsOpen(false)}
+                  aria-current={location.pathname === link.path ? 'page' : undefined}
+                  className="text-lg font-mono text-gray-300 hover:text-neon-cyan"
                 >
                   {link.name}
                 </Link>

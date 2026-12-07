@@ -1,69 +1,77 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Github, ExternalLink } from 'lucide-react';
 import { Project } from '../types';
 import { optimizedImage } from '../utils/image';
-import { linkLabel } from '../utils/links';
 
 interface Props {
   project: Project;
-  /** Show every tech tag instead of the first few. */
-  showAllTech?: boolean;
 }
 
-const ProjectCard: React.FC<Props> = ({ project, showAllTech = false }) => {
-  const tech = showAllTech ? project.tech : project.tech.slice(0, 4);
-
+const ProjectCard: React.FC<Props> = ({ project }) => {
   return (
-    <article className="group surface rounded-lg overflow-hidden flex flex-col h-full hover:border-gold/50 transition-colors">
-      <div className="relative aspect-[16/10] bg-ink overflow-hidden border-b border-line">
-        <img
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      whileHover={{ y: -10 }}
+      transition={{ duration: 0.3 }}
+      className="group relative glass-panel rounded-xl overflow-hidden mb-6 break-inside-avoid flex flex-col"
+    >
+      <div className="relative h-64 overflow-hidden shrink-0 bg-black/20 flex items-center justify-center">
+        <img 
           src={optimizedImage(project.image, 800)}
           alt={project.title}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
           loading="lazy"
           decoding="async"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
+        <div className="absolute bottom-4 left-4">
+          <span className="text-neon-cyan text-xs font-mono px-2 py-1 border border-neon-cyan/30 rounded bg-black/50 backdrop-blur-md">
+            {project.category}
+          </span>
+        </div>
       </div>
 
       <div className="p-6 flex flex-col flex-grow">
-        <p className="text-sm font-medium text-trace mb-2">{project.category}</p>
-        <h3 className="font-display font-bold text-xl text-silk mb-3">{project.title}</h3>
-        <p className="text-muted leading-relaxed mb-5 flex-grow">{project.description}</p>
-
-        <ul className="flex flex-wrap gap-1.5 mb-6" aria-label="Technologies">
-          {tech.map((t) => (
-            <li key={t} className="text-xs text-muted px-2 py-1 rounded border border-line">
-              {t}
-            </li>
+        <h3 className="text-2xl font-bold mb-2 group-hover:text-neon-cyan transition-colors">{project.title}</h3>
+        <p className="text-gray-400 text-sm mb-4 line-clamp-3 flex-grow">{project.description}</p>
+        
+        <div className="flex flex-wrap gap-2 mb-6">
+          {project.tech.slice(0, 3).map(t => (
+            <span key={t} className="text-xs text-gray-400 font-mono">#{t}</span>
           ))}
-        </ul>
+        </div>
 
-        {(project.github || project.link) && (
-          <div className="flex flex-wrap gap-x-6 gap-y-2 pt-4 border-t border-line text-sm font-medium">
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-gold hover:text-silk transition-colors"
-              >
-                <Github size={16} aria-hidden="true" /> View code
-              </a>
-            )}
-            {project.link && (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-gold hover:text-silk transition-colors"
-              >
-                <ExternalLink size={16} aria-hidden="true" /> {linkLabel(project.link)}
-              </a>
-            )}
-          </div>
-        )}
+        <div className="flex gap-4 pt-4 border-t border-white/5 mt-auto">
+          {project.github && (
+            <a 
+              href={project.github} 
+              target="_blank" 
+              rel="noreferrer"
+              className="flex items-center gap-2 text-sm text-white hover:text-neon-cyan transition-colors z-10"
+            >
+              <Github size={16} /> Code
+            </a>
+          )}
+          {project.link && (
+            <a 
+              href={project.link} 
+              target="_blank" 
+              rel="noreferrer"
+              className="flex items-center gap-2 text-sm text-white hover:text-neon-magenta transition-colors z-10"
+            >
+              <ExternalLink size={16} /> View
+            </a>
+          )}
+        </div>
       </div>
-    </article>
+      
+      {/* Glow Effect on Hover */}
+      <div className="absolute inset-0 border-2 border-transparent group-hover:border-neon-cyan/20 rounded-xl transition-all duration-300 pointer-events-none" />
+    </motion.div>
   );
 };
 

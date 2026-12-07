@@ -1,54 +1,56 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { PROJECTS } from '../constants';
 import ProjectCard from '../components/ProjectCard';
-import PageHeader from '../components/PageHeader';
 
 const Projects: React.FC = () => {
   const [filter, setFilter] = useState('All');
+  const categories = ['All', ...Array.from(new Set(PROJECTS.map(p => p.category)))];
 
-  const categories = useMemo(() => {
-    const counts = new Map<string, number>();
-    PROJECTS.forEach((p) => counts.set(p.category, (counts.get(p.category) ?? 0) + 1));
-    return [['All', PROJECTS.length] as const, ...Array.from(counts.entries())];
-  }, []);
-
-  const filteredProjects = filter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+  const filteredProjects = filter === 'All' 
+    ? PROJECTS 
+    : PROJECTS.filter(p => p.category === filter);
 
   return (
-    <div className="max-w-6xl mx-auto px-6 pt-32 md:pt-40 pb-12">
-      <PageHeader
-        title="Projects"
-        intro={`${PROJECTS.length} builds spanning AI, robotics, IoT and embedded hardware, from funded assistive devices to hackathon builds and hobby electronics.`}
-      />
+    <div className="min-h-screen pt-32 pb-20 px-6 max-w-7xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-16 text-center"
+      >
+        <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-600">
+          The Lab
+        </h1>
+        <p className="text-gray-400 max-w-2xl mx-auto">
+          A collection of experiments, prototypes, and production-ready systems spanning AI, Robotics, and IoT.
+        </p>
+      </motion.div>
 
-      <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2 mb-12">
-        {categories.map(([cat, count]) => {
-          const active = filter === cat;
-          return (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setFilter(cat)}
-              aria-pressed={active}
-              className={`px-3.5 py-2 rounded-md text-sm font-medium border transition-colors ${
-                active
-                  ? 'bg-gold border-gold text-ink'
-                  : 'border-line text-muted hover:border-gold/60 hover:text-silk'
-              }`}
-            >
-              {cat} <span className={active ? 'text-ink/70' : 'text-dim'}>{count}</span>
-            </button>
-          );
-        })}
+      {/* Filter Tabs */}
+      <div className="flex flex-wrap justify-center gap-4 mb-16">
+        {categories.map(cat => (
+          <button
+            key={cat}
+            type="button"
+            onClick={() => setFilter(cat)}
+            aria-pressed={filter === cat}
+            className={`px-4 py-2 rounded-full text-sm font-mono border transition-all duration-300 ${
+              filter === cat 
+                ? 'bg-neon-cyan/20 border-neon-cyan text-neon-cyan shadow-[0_0_10px_rgba(0,255,255,0.3)]' 
+                : 'bg-transparent border-white/10 text-gray-400 hover:border-white/40'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
       </div>
 
-      <p className="sr-only" aria-live="polite">
-        Showing {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
-      </p>
-
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredProjects.map((project) => (
-          <ProjectCard key={project.id} project={project} showAllTech />
+      {/* Masonry-like Grid using CSS Columns */}
+      <div className="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
+        {filteredProjects.map(project => (
+          <div key={project.id} className="break-inside-avoid">
+             <ProjectCard project={project} />
+          </div>
         ))}
       </div>
     </div>

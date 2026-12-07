@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { IMPACT, HASTHAVANI } from '../constants';
+import { optimizedImage } from '../utils/image';
 import { Newspaper, Mic, Users, ExternalLink, Quote, Activity, HeartHandshake } from 'lucide-react';
 
 const Impact: React.FC = () => {
@@ -27,11 +28,13 @@ const Impact: React.FC = () => {
         </h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {media.map((item) => (
-            <motion.div 
+            <motion.a
               key={item.id}
+              href={item.link || undefined}
+              target={item.link ? '_blank' : undefined}
+              rel={item.link ? 'noopener noreferrer' : undefined}
               whileHover={{ scale: 1.02 }}
-              className="glass-panel p-8 rounded-2xl relative overflow-hidden group cursor-pointer border border-white/5 hover:border-neon-magenta/50"
-              onClick={() => item.link && window.open(item.link, '_blank')}
+              className="block glass-panel p-8 rounded-2xl relative overflow-hidden group border border-white/5 hover:border-neon-magenta/50"
             >
               <div className="absolute inset-0 bg-neon-magenta/5 group-hover:bg-neon-magenta/10 transition-colors" />
               <div className="relative z-10">
@@ -44,7 +47,7 @@ const Impact: React.FC = () => {
                   </div>
                 )}
               </div>
-            </motion.div>
+            </motion.a>
           ))}
         </div>
       </section>
@@ -61,7 +64,7 @@ const Impact: React.FC = () => {
                 {item.type === 'Speaking' ? <Mic size={28} /> : <Users size={28} />}
               </div>
               <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-              <p className="text-sm font-mono text-gray-500 mb-3">{item.context}</p>
+              <p className="text-sm font-mono text-gray-400 mb-3">{item.context}</p>
               <p className="text-gray-400 text-sm mb-4 line-clamp-4">{item.description}</p>
               {item.link && (
                 <a href={item.link} target="_blank" rel="noreferrer" className="text-xs text-white hover:text-neon-cyan flex items-center gap-2 uppercase tracking-wide">
@@ -117,8 +120,10 @@ const Impact: React.FC = () => {
              {HASTHAVANI.heroImage ? (
                 <div className="relative w-full h-full overflow-hidden rounded-2xl">
                     <img 
-                      src={HASTHAVANI.heroImage} 
-                      alt="Hasthavani Device" 
+                      src={optimizedImage(HASTHAVANI.heroImage, 1000)}
+                      alt="Hasthavani sign-language translator glove"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
@@ -142,7 +147,7 @@ const Impact: React.FC = () => {
           {HASTHAVANI.stats.map((stat, i) => (
              <div key={i} className="glass-panel p-6 rounded-xl border border-white/5 text-center">
                 <div className="text-2xl md:text-3xl font-bold text-white mb-1">{stat.value}</div>
-                <div className="text-xs font-mono text-gray-500 uppercase">{stat.label}</div>
+                <div className="text-xs font-mono text-gray-400 uppercase">{stat.label}</div>
              </div>
           ))}
         </div>
@@ -166,8 +171,12 @@ const Impact: React.FC = () => {
                  <div className="flex items-center gap-6 mb-6">
                     {member.image && (
                         <img 
-                            src={member.image} 
-                            alt={member.name} 
+                            src={optimizedImage(member.image, 160)}
+                            alt={member.name}
+                            width={80}
+                            height={80}
+                            loading="lazy"
+                            decoding="async"
                             className="w-20 h-20 rounded-full object-cover border-2 border-neon-cyan/50"
                         />
                     )}
@@ -184,7 +193,7 @@ const Impact: React.FC = () => {
 
         {/* Partners */}
         <div className="mb-24 text-center">
-           <h3 className="text-2xl font-bold mb-8 text-gray-500">RECOGNIZED & SUPPORTED BY</h3>
+           <h3 className="text-2xl font-bold mb-8 text-gray-400">RECOGNIZED & SUPPORTED BY</h3>
            <div className="flex flex-wrap justify-center gap-4 md:gap-8">
              {HASTHAVANI.partners.map((partner) => (
                <span key={partner} className="px-6 py-3 rounded-full bg-white/5 border border-white/10 text-gray-300 font-mono text-sm hover:border-white/30 transition-colors cursor-default">

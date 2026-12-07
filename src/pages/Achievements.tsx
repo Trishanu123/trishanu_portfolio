@@ -69,7 +69,7 @@ const Achievements: React.FC = () => {
                   <span>{cert.issuer}</span>
                   <span className="font-mono text-neon-cyan">{cert.year}</span>
                 </div>
-                <p className="text-sm text-gray-500 mb-3">{cert.description}</p>
+                <p className="text-sm text-gray-400 mb-3">{cert.description}</p>
                  {cert.link && (
                   <a href={cert.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-neon-cyan hover:underline">
                     Verify <ExternalLink size={14} />

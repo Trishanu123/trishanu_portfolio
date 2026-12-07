@@ -31,11 +31,13 @@ const Projects: React.FC = () => {
         {categories.map(cat => (
           <button
             key={cat}
+            type="button"
             onClick={() => setFilter(cat)}
+            aria-pressed={filter === cat}
             className={`px-4 py-2 rounded-full text-sm font-mono border transition-all duration-300 ${
               filter === cat 
                 ? 'bg-neon-cyan/20 border-neon-cyan text-neon-cyan shadow-[0_0_10px_rgba(0,255,255,0.3)]' 
-                : 'bg-transparent border-white/10 text-gray-500 hover:border-white/40'
+                : 'bg-transparent border-white/10 text-gray-400 hover:border-white/40'
             }`}
           >
             {cat}

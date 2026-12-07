@@ -45,7 +45,7 @@ const About: React.FC = () => {
       <div className="mb-32">
         <h2 className="text-2xl font-bold mb-8 flex items-center gap-3"><Code /> Skills Overview</h2>
         <div className="glass-panel rounded-2xl p-6 flex items-center justify-center relative h-[450px]">
-          <div className="absolute top-4 left-4 text-xs font-mono text-gray-500">SKILL_MATRIX_V1.0</div>
+          <div className="absolute top-4 left-4 text-xs font-mono text-gray-400">SKILL_MATRIX_V1.0</div>
           <ResponsiveContainer width="100%" height="100%">
             <RadarChart cx="50%" cy="50%" outerRadius="70%" data={SKILLS.slice(0, 6)}>
               <PolarGrid stroke="#333" />
@@ -83,7 +83,7 @@ const About: React.FC = () => {
               <div className="glass-panel p-6 rounded-lg hover:border-white/20 transition-all">
                 <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-2">
                   <h3 className="text-xl font-bold text-white">{exp.role}</h3>
-                  <span className="text-sm font-mono text-gray-500">{exp.duration}</span>
+                  <span className="text-sm font-mono text-gray-400">{exp.duration}</span>
                 </div>
                 <h4 className="text-neon-cyan mb-4">{exp.company}</h4>
                 <ul className="list-disc list-inside text-gray-400 space-y-1 mb-2">

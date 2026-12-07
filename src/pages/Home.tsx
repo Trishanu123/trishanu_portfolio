@@ -1,12 +1,30 @@
-import React from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import Hero3D from '../components/Hero3D';
 import ProjectCard from '../components/ProjectCard';
 import { PERSONAL_DETAILS, PROJECTS, SKILLS, FUN_FACT } from '../constants';
+import { optimizedImage } from '../utils/image';
 import { ArrowRight, Terminal, Cpu, Code, Layers, Wrench, Globe, PenTool, Sparkles, Users } from 'lucide-react';
 
+// three.js is large; load the decorative particle field after the page renders.
+const Hero3D = lazy(() => import('../components/Hero3D'));
+
+const usePrefersReducedMotion = () => {
+  const query = '(prefers-reduced-motion: reduce)';
+  const [reduced, setReduced] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(query).matches
+  );
+  useEffect(() => {
+    const mql = window.matchMedia(query);
+    const onChange = () => setReduced(mql.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
+  return reduced;
+};
+
 const Home: React.FC = () => {
+  const reducedMotion = usePrefersReducedMotion();
   const featuredProjects = PROJECTS.filter(p => p.featured).slice(0, 3);
   
   // Categorization logic for skills with updated categories
@@ -43,8 +61,12 @@ const Home: React.FC = () => {
   return (
     <div className="relative w-full">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 md:pt-0">
-        <Hero3D />
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-16 md:pt-0 md:pb-0">
+        {!reducedMotion && (
+          <Suspense fallback={null}>
+            <Hero3D />
+          </Suspense>
+        )}
         
         <div className="z-10 px-6 max-w-7xl w-full">
           <div className="flex flex-col md:flex-row items-center justify-center gap-12 lg:gap-24">
@@ -56,7 +78,7 @@ const Home: React.FC = () => {
               transition={{ duration: 1 }}
               className="order-2 md:order-1 text-center md:text-left flex-1"
             >
-              <h2 className="text-neon-cyan font-mono mb-4 text-sm tracking-[0.3em] uppercase">System Online</h2>
+              <p className="text-neon-cyan font-mono mb-4 text-sm tracking-[0.3em] uppercase">System Online</p>
               <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-200 to-gray-500 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
                 {PERSONAL_DETAILS.name}
               </h1>
@@ -91,8 +113,11 @@ const Home: React.FC = () => {
                 
                 {/* Image */}
                 <img 
-                  src={PERSONAL_DETAILS.profileImage} 
+                  src={optimizedImage(PERSONAL_DETAILS.profileImage, 768)}
                   alt={PERSONAL_DETAILS.name}
+                  width={384}
+                  height={384}
+                  fetchPriority="high"
                   className="w-full h-full object-cover rounded-full border-2 border-white/10 relative z-10 shadow-2xl"
                 />
               </div>
@@ -104,7 +129,8 @@ const Home: React.FC = () => {
         <motion.div 
           animate={{ y: [0, 10, 0] }} 
           transition={{ duration: 2, repeat: Infinity }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-gray-600"
+          className="hidden md:block absolute bottom-10 left-1/2 -translate-x-1/2 text-gray-600"
+          aria-hidden="true"
         >
           <div className="w-[1px] h-16 bg-gradient-to-b from-transparent via-gray-500 to-transparent" />
         </motion.div>

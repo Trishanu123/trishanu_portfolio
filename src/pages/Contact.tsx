@@ -11,6 +11,9 @@ const Contact: React.FC = () => {
     { name: 'YouTube', icon: Youtube, url: PERSONAL_DETAILS.socials.youtube, color: 'hover:text-red-600', border: 'hover:border-red-600' },
   ];
 
+  const phoneDigits = PERSONAL_DETAILS.phone.replace(/[^\d+]/g, '');
+  const whatsappNumber = phoneDigits.replace(/\D/g, '');
+
   return (
     <div className="min-h-screen pt-32 pb-20 px-6 max-w-5xl mx-auto flex flex-col items-center justify-center text-center">
       
@@ -31,8 +34,8 @@ const Contact: React.FC = () => {
               <Mail size={24} />
             </div>
             <div>
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-1">Email</h3>
-              <p className="text-white font-medium">{PERSONAL_DETAILS.email}</p>
+              <h3 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-1">Email</h3>
+              <a href={`mailto:${PERSONAL_DETAILS.email}`} className="text-white font-medium break-all hover:text-neon-cyan transition-colors">{PERSONAL_DETAILS.email}</a>
             </div>
           </div>
 
@@ -41,12 +44,17 @@ const Contact: React.FC = () => {
               <Phone size={24} />
             </div>
             <div>
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-1">Phone</h3>
-              <p className="text-white font-medium mb-1">{PERSONAL_DETAILS.phone}</p>
-              <div className="flex items-center justify-center gap-1 text-xs text-green-400 font-mono">
-                <MessageCircle size={12} />
+              <h3 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-1">Phone</h3>
+              <a href={`tel:${phoneDigits}`} className="block text-white font-medium mb-1 hover:text-neon-magenta transition-colors">{PERSONAL_DETAILS.phone}</a>
+              <a
+                href={`https://wa.me/${whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1 text-xs text-green-400 font-mono hover:underline"
+              >
+                <MessageCircle size={12} aria-hidden="true" />
                 <span>Available on WhatsApp</span>
-              </div>
+              </a>
             </div>
           </div>
 
@@ -55,7 +63,7 @@ const Contact: React.FC = () => {
               <MapPin size={24} />
             </div>
             <div>
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-1">Location</h3>
+              <h3 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-1">Location</h3>
               <p className="text-white font-medium">{PERSONAL_DETAILS.location}</p>
             </div>
           </div>
